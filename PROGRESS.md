@@ -5,3 +5,7 @@
 - Runbook for a suspected AI agent compromise.
 - After-action report template.
 - Repo template, CI (pytest and gitleaks) and content checks.
+
+## 2026-12-05: scenario 2
+- Scenario 2 (the assistant that remembered too much): a vendor's default-on memory feature leaks employee leave, pay and performance data through a shared index; one employee probes on purpose. Five injects, mapping to LLM02, LLM08 and AML.T0057, and a link to the vendor questionnaire.
+- Runbook: export memory before turning it off; delete only after legal agrees.
