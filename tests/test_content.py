@@ -9,6 +9,8 @@ REQUIRED = [
     "README.md",
     "scenarios/01-poisoned-document/facilitator-guide.md",
     "scenarios/02-memory-leak/facilitator-guide.md",
+    "scenarios/03-poisoned-wiki/facilitator-guide.md",
+    "scenarios/04-payment-agent/facilitator-guide.md",
     "runbooks/ai-agent-incident-runbook.md",
     "templates/after-action-report.md",
 ]
@@ -47,3 +49,13 @@ def test_readme_names_reviewer_and_limits():
     text = (ROOT / "README.md").read_text(encoding="utf-8")
     assert "Built with Claude Code, reviewed by Andrew Goldstein" in text
     assert "## Known limits" in text
+
+
+def test_scenarios_use_example_domains_only():
+    pattern = re.compile(r"\b[\w.-]+\.(com|co|net|org|io)\b")
+    bad = []
+    for guide in (ROOT / "scenarios").glob("*/facilitator-guide.md"):
+        text = guide.read_text(encoding="utf-8")
+        text = text.replace("genai.owasp.org", "").replace("csrc.nist.gov", "")
+        bad += [f"{guide.parent.name}: {m.group(0)}" for m in pattern.finditer(text)]
+    assert not bad, f"use .example domains: {bad}"
