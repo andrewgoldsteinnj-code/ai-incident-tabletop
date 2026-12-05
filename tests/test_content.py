@@ -8,6 +8,7 @@ DOCS = [p for p in ROOT.rglob("*.md") if ".git" not in p.parts and ".pytest_cach
 REQUIRED = [
     "README.md",
     "scenarios/01-poisoned-document/facilitator-guide.md",
+    "scenarios/02-memory-leak/facilitator-guide.md",
     "runbooks/ai-agent-incident-runbook.md",
     "templates/after-action-report.md",
 ]

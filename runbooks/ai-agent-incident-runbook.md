@@ -15,7 +15,7 @@ Use when an AI agent or LLM app takes an action nobody asked for, leaks data, or
 
 ## 2. Preserve evidence (before or during containment)
 - [ ] Export the agent's configuration: system prompt, tool list, permissions, model version.
-- [ ] Export activity history: prompts, retrieved documents, tool calls and outputs.
+- [ ] Export activity history: prompts, retrieved documents, saved memory, tool calls and outputs.
 - [ ] Copy any files the agent read just before the event. Do not open them in another AI tool.
 - [ ] Ask the vendor for logs they hold, and note their retention period.
 
@@ -23,6 +23,7 @@ Use when an AI agent or LLM app takes an action nobody asked for, leaks data, or
 - [ ] Revoke or rotate the agent's credentials (API keys, OAuth tokens, service accounts).
 - [ ] Disable the tools that were misused (email, file write, publish, payments).
 - [ ] Quarantine the source content (file, web page, ticket, email) so no other agent reads it.
+- [ ] If the agent has memory or a shared index, export it first, then turn off memory writes. Ask the vendor to delete saved data only after legal agrees.
 - [ ] Check other agents and users that could have read the same content.
 
 ## 4. Investigate
