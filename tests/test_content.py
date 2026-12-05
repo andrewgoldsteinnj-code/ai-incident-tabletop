@@ -1,0 +1,48 @@
+"""Content checks for the tabletop pack: required files, plain writing, working links."""
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DOCS = [p for p in ROOT.rglob("*.md") if ".git" not in p.parts and ".pytest_cache" not in p.parts]
+
+REQUIRED = [
+    "README.md",
+    "scenarios/01-poisoned-document/facilitator-guide.md",
+    "runbooks/ai-agent-incident-runbook.md",
+    "templates/after-action-report.md",
+]
+
+
+def test_required_files_exist():
+    missing = [f for f in REQUIRED if not (ROOT / f).is_file()]
+    assert not missing, f"missing: {missing}"
+
+
+def test_no_em_dashes():
+    bad = [str(p.relative_to(ROOT)) for p in DOCS if "—" in p.read_text(encoding="utf-8")]
+    assert not bad, f"em dashes in: {bad}"
+
+
+def test_relative_links_resolve():
+    broken = []
+    for p in DOCS:
+        for target in re.findall(r"\]\(([^)#\s]+)\)", p.read_text(encoding="utf-8")):
+            if "://" in target or target.startswith("mailto:"):
+                continue
+            if not (p.parent / target).exists():
+                broken.append(f"{p.relative_to(ROOT)} -> {target}")
+    assert not broken, f"broken links: {broken}"
+
+
+def test_each_scenario_has_injects_and_mapping():
+    for guide in (ROOT / "scenarios").glob("*/facilitator-guide.md"):
+        text = guide.read_text(encoding="utf-8")
+        assert "## Injects" in text, guide
+        assert "## Framework mapping" in text, guide
+        assert "fictional" in text.lower(), guide
+
+
+def test_readme_names_reviewer_and_limits():
+    text = (ROOT / "README.md").read_text(encoding="utf-8")
+    assert "Built with Claude Code, reviewed by Andrew Goldstein" in text
+    assert "## Known limits" in text
