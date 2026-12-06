@@ -8,3 +8,6 @@ CODEOWNERS on `.github/`, `tests/` and `.claude/`; Actions pinned to commit SHAs
 
 ## D3: main was seeded with one empty commit (Dec 5)
 A pull request needs a base branch, and the GitHub API write path isn't available from the session, so Claude pushed one empty "Initial commit" to main. All real content arrives through the draft PR. Branch rules on main wait until the repo goes public (same limit as lab D15).
+
+## D4: scans come from the shared appsec-pipeline workflow (Dec 6, asked for by Andrew)
+The `secret-scan` job is replaced by one `appsec` job that calls `andrewgoldsteinnj-code/appsec-pipeline/.github/workflows/appsec.yml`, pinned to commit 48f21b9 (its v0.1 merge). gitleaks works as before. New here: OSV-Scanner on `requirements-dev.txt` (blocks on high or critical findings with a fix), Semgrep with `p/python p/security-audit` (blocks on ERROR, HIGH, CRITICAL or a failed scan) and a CycloneDX SBOM as a build artifact. Needs appsec-pipeline's Actions access set to "Accessible from repositories owned by the user". Limit: a public repo can't call a private repo's workflow, so appsec-pipeline must go public no later than this repo.

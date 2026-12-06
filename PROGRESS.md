@@ -13,3 +13,7 @@
 ## 2026-12-05: scenarios 3 and 4
 - Scenario 3 (the wiki page that changed the answers): RAG poisoning through an editable wiki leads to credential phishing and an account compromise. Maps to AML.T0070 and LLM08.
 - Scenario 4 (the agent that paid the wrong account): an over-permissioned accounts payable agent acts on a lookalike vendor email. Excessive agency with no prompt injection. Links to vendor questionnaire T1 to T4 and L1.
+
+## 2026-12-06: shared AppSec pipeline (D4)
+- CI's gitleaks job replaced by one call to appsec-pipeline at 48f21b9, which adds OSV-Scanner, Semgrep and an SBOM. A hygiene test checks the pinned call.
+- Dry run of the pipeline on this branch with the real pinned tools (local stand-in for the runner): gitleaks no leaks, OSV no findings, Semgrep 0 findings. Not yet run on GitHub: Actions is blocked by an account billing message.
