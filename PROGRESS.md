@@ -23,3 +23,6 @@
 
 ## 2026-12-07: player handouts
 - One-page `player-handout.md` per scenario: company background, roles, ground rules and four standing questions. No injects. A test checks each is one page and repeats no inject text.
+
+## 2026-12-07: ready to publish
+- README tidied for a public audience (shorter checks section, stale deploy notes removed). Full history scanned with gitleaks before making the repo public: no leaks.
