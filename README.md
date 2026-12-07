@@ -10,7 +10,7 @@ Most incident response plans were written before companies gave AI agents tools 
 ## What's in the pack
 | Path | What it is |
 |---|---|
-| scenarios/01-poisoned-document/ | Scenario 1: a poisoned supplier document makes an agent email customer data outside the company. Facilitator guide with timed injects and discussion questions. |
+| scenarios/01-poisoned-document/ | Scenario 1: a poisoned supplier document makes an agent email customer data outside the company. Facilitator guide with timed injects and discussion questions, and a one-page player handout (`player-handout.md`) with no injects in it. |
 | scenarios/02-memory-leak/ | Scenario 2: an HR assistant's new memory feature leaks employees' leave, pay and performance details, and one employee goes looking for more. |
 | scenarios/03-poisoned-wiki/ | Scenario 3: someone edits the wiki pages an IT help assistant answers from, and employees follow a fake VPN link. |
 | scenarios/04-payment-agent/ | Scenario 4: an accounts payable agent with too much permission changes a vendor's bank details and pays the wrong account. No prompt injection needed. |
