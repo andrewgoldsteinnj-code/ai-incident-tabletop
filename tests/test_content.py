@@ -59,3 +59,21 @@ def test_scenarios_use_example_domains_only():
         text = text.replace("genai.owasp.org", "").replace("csrc.nist.gov", "")
         bad += [f"{guide.parent.name}: {m.group(0)}" for m in pattern.finditer(text)]
     assert not bad, f"use .example domains: {bad}"
+
+
+def test_each_scenario_has_a_short_player_handout_without_injects():
+    for guide in (ROOT / "scenarios").glob("*/facilitator-guide.md"):
+        handout = guide.parent / "player-handout.md"
+        assert handout.is_file(), f"missing handout for {guide.parent.name}"
+        text = handout.read_text(encoding="utf-8")
+        assert len(text.split()) <= 400, f"{handout} is longer than one page"
+        assert "## Injects" not in text and "Facilitator note" not in text
+        injects = guide.read_text(encoding="utf-8").split("## Injects", 1)[1]
+        # no body line of any inject may appear in the handout
+        bodies = [
+            line.strip()
+            for line in injects.splitlines()
+            if len(line.strip()) > 60 and not line.startswith(("#", "-", "Questions"))
+        ]
+        leaked = [b[:50] for b in bodies if b in text]
+        assert not leaked, f"{handout} repeats inject text: {leaked}"
