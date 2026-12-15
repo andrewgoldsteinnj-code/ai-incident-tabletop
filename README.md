@@ -14,17 +14,18 @@ Most incident response plans were written before companies gave AI agents tools 
 | scenarios/02-memory-leak/ | Scenario 2: an HR assistant's new memory feature leaks employees' leave, pay and performance details, and one employee goes looking for more. |
 | scenarios/03-poisoned-wiki/ | Scenario 3: someone edits the wiki pages an IT help assistant answers from, and employees follow a fake VPN link. |
 | scenarios/04-payment-agent/ | Scenario 4: an accounts payable agent with too much permission changes a vendor's bank details and pays the wrong account. No prompt injection needed. |
+| scenarios/05-servicing-assistant/ | Scenario 5: a mortgage servicer's AI drafting assistant is allowed to send letters without a person reading them, and tells borrowers a decision has been made. Same fictional servicer as the hardship letter suite in ai-eval-harness. No attacker. |
 | runbooks/ai-agent-incident-runbook.md | Runbook for a suspected agent compromise: triage, containment, evidence, recovery, lessons learned. |
 | templates/after-action-report.md | After-action report template to fill in at the end of the exercise. |
 
 ## Frameworks used
 - NIST SP 800-61 Rev. 3 (incident response, organized by CSF 2.0 functions)
-- OWASP Top 10 for LLM Applications 2025 (LLM01, LLM02, LLM04, LLM06, LLM08)
+- OWASP Top 10 for LLM Applications 2025 (LLM01, LLM02, LLM04, LLM06, LLM08, and LLM09 in scenario 5, which was not checked at the source)
 - MITRE ATLAS (AML.T0051.001 indirect prompt injection, AML.T0057 LLM data leakage, AML.T0070 RAG poisoning)
 
 ## Ground rules
 - The company, people and systems are fictional. No client or employer details.
-- All scenarios use the same fictional company. The technical side of scenario 1 matches the [Agent Identity Lab](https://github.com/andrewgoldsteinnj-code/agent-identity-lab) demo (a poisoned document asks an agent to call a tool it shouldn't), so a facilitator can show the attack and the control.
+- Scenarios 1 to 4 use the same fictional company. Scenario 5 uses a fictional mortgage servicer, Larkspur Home Servicing. The technical side of scenario 1 matches the [Agent Identity Lab](https://github.com/andrewgoldsteinnj-code/agent-identity-lab) demo (a poisoned document asks an agent to call a tool it shouldn't), so a facilitator can show the attack and the control.
 
 ## Checks
 `scripts/check.sh` runs the tests, a gitleaks scan of the git history, OSV-Scanner and Semgrep, and prints PASS or FAIL for each. It needs bash, git, curl, python3 and Docker (for Semgrep). `scripts/check.sh --install-hook` runs it before every push.
@@ -32,3 +33,4 @@ Most incident response plans were written before companies gave AI agents tools 
 ## Known limits
 - Written by one practitioner and not yet run with a real team. The first run will change the timings.
 - Framework IDs were checked on 2026-12-05 (sources listed at the end of each scenario). The OWASP numbers were confirmed through secondary guides, not the OWASP page itself.
+- Scenario 5 lists OWASP LLM09:2025 (Misinformation), which was not checked at the source. It also assumes a servicer setting and states no servicing rule; Legal has to supply those in the room.

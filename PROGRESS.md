@@ -26,3 +26,6 @@
 
 ## 2026-12-07: ready to publish
 - README tidied for a public audience (shorter checks section, stale deploy notes removed). Full history scanned with gitleaks before making the repo public: no leaks.
+
+## 2026-12-15: scenario 5, the assistant that promised relief
+- Added `scenarios/05-servicing-assistant/` (facilitator guide and player handout), README rows, a required-file check and DECISIONS D5. Nothing run with a team. Nothing merged.

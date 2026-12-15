@@ -11,6 +11,7 @@ REQUIRED = [
     "scenarios/02-memory-leak/facilitator-guide.md",
     "scenarios/03-poisoned-wiki/facilitator-guide.md",
     "scenarios/04-payment-agent/facilitator-guide.md",
+    "scenarios/05-servicing-assistant/facilitator-guide.md",
     "runbooks/ai-agent-incident-runbook.md",
     "templates/after-action-report.md",
 ]
