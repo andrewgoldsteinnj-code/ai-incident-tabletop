@@ -88,10 +88,10 @@ The gaps in inject 5 map to questions in the AI vendor risk questionnaire (ai-ve
 ## Framework mapping
 | Topic | NIST SP 800-61r3 / CSF 2.0 | OWASP LLM Top 10 2025 | MITRE ATLAS |
 |---|---|---|---|
-| Assistant reveals other employees' data | Detect, Respond | LLM02:2025 Sensitive Information Disclosure | AML.T0057 LLM Data Leakage |
+| Assistant reveals other employees' data | Detect, Respond | LLM02:2025 Sensitive Information Disclosure | AML.T0085.002 Data from AI Services: Conversation Context and Memory |
 | One memory index shared by every user | Protect | LLM08:2025 Vector and Embedding Weaknesses | |
-| Employee probes for salaries and leave | Detect, Respond | LLM02:2025 | AML.T0057 |
+| Employee probes for salaries and leave | Detect, Respond | LLM02:2025 | AML.T0085.002 |
 | Feature turned on by a vendor update | Govern, Identify | | |
 | No record of which fact went to whom | Detect, Govern | | |
 
-Sources, checked 2026-12-05: NIST SP 800-61r3 (final April 3, 2025, csrc.nist.gov); OWASP LLM08:2025 (genai.owasp.org, which lists access control failures that expose sensitive information); OWASP LLM02:2025 (name and number confirmed through secondary guides); MITRE ATLAS AML.T0057 (through MITRE D3FEND's ATLAS mirror, which includes information from other users of the LLM as a source of leaked data).
+Sources, checked 2026-12-05: NIST SP 800-61r3 (final April 3, 2025, csrc.nist.gov); OWASP LLM08:2025 (genai.owasp.org, which lists access control failures that expose sensitive information); OWASP LLM02:2025 (name and number confirmed through secondary guides); MITRE ATLAS AML.T0085.002, checked 2026-12-29 against release 2026.12 of the ATLAS data file (atlas-data on GitHub) and its changelog. It replaces AML.T0057 LLM Data Leakage, which was moved there in release 2026.10 and no longer exists under its old ID. The technique text covers information kept across sessions and in memory, which fits this scenario, but whether it fits each inject is the author's call.
