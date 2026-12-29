@@ -32,3 +32,6 @@
 
 ## 2026-12-29: scenario 6, the call from the CFO
 - Added `scenarios/06-scam-call/` (facilitator guide and player handout), README row and limit, a required-file check and DECISIONS D6. Nothing run with a team. Nothing merged.
+
+## 2026-12-29: solo tabletop demo
+- Added `demo/` (page, script, styles, generated `scenarios.js`, hand-written `options.json`), `scripts/build_demo_data.py` and `tests/test_demo.py`. Scenarios 4 and 6. Checked in headless Chromium at 390 px wide: no console errors, no outside requests, no sideways scroll. Not hosted. Scenario 6 (PR 4) is merged.

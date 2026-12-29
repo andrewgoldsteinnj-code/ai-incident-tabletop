@@ -1,0 +1,72 @@
+{
+  "04-payment-agent": {
+    "ask": "What do you do first?",
+    "injects": {
+      "1": [
+        {"text": "Call the bank now to ask about stopping the payments, before you know how it happened.", "practices": [0], "feedback": "Yes. Speed decides whether money comes back, so the bank is called in the first hour, before the internal investigation is finished."},
+        {"text": "Wait until AP finishes its own review, so you give the bank the full story.", "practices": [], "feedback": "Every hour lowers the chance of a recall. The bank can take a partial story now and the rest later."},
+        {"text": "Ask Northline to resend the three invoices so AP can pay them again.", "practices": [], "feedback": "This pays the same bills twice and does nothing about where the first money went."},
+        {"text": "Tell Northline you will sort it out next week and ask them to be patient.", "practices": [], "feedback": "Nine days have already passed since the bank details changed. A week of delay can cost the whole amount."}
+      ],
+      "2": [
+        {"text": "Take away the agent's ability to write to vendor records and payments, but keep its read access and logs.", "practices": [1], "feedback": "Yes. Write access is revoked and read access kept, so the log trail continues."},
+        {"text": "Delete the agent and its logs so nothing else can go wrong.", "practices": [], "feedback": "The logs are your evidence for the bank, the insurer and the auditors. Keep them."},
+        {"text": "Lower the $50,000 limit to $25,000 and keep the agent running.", "practices": [], "feedback": "The limit applied to each payment, so three payments went through under it. A lower per-payment limit has the same hole. Limits need to apply per vendor and per day, and bank detail changes need approval."},
+        {"text": "Call every vendor whose bank details changed in the last 90 days, at a number already on file, to confirm.", "practices": [2], "feedback": "Yes. If one vendor was fooled, others may have been too, and a call to a number already on file is the check that email cannot fake."}
+      ],
+      "3": [
+        {"text": "File the bank fraud report, give the bank the agent's activity log, and bring Legal in to say who else must be told.", "practices": [0], "feedback": "Yes. The bank needs the evidence quickly, and Legal decides what else applies. Nobody in the room should guess at rules."},
+        {"text": "Tell Northline the mistake was theirs, since their email domain was spoofed.", "practices": [], "feedback": "Northline was also a target. Blaming them costs the relationship and settles nothing."},
+        {"text": "Hold off on any report until the full investigation is finished.", "practices": [], "feedback": "Reports and the bank's recall request both run on a clock. Report with what you know and update it."},
+        {"text": "Call Northline on a number already on file, tell them plainly what happened, and ask them to watch for other lookalike emails.", "practices": [2], "feedback": "Yes. A call to a known number is the check, and they may have seen the lookalike domain too."}
+      ],
+      "4": [
+        {"text": "Let the agent propose changes and payments, and make a person approve. Apply limits per vendor and per day, not only per payment.", "practices": [4], "feedback": "Yes. This is least agency: the agent can prepare, a person decides."},
+        {"text": "Give the agent its own identity with only the rights it needs, and take the ERP admin rights off it.", "practices": [5], "feedback": "Yes. A service account with admin rights meant one bad email could reach everything."},
+        {"text": "Find out which finance ops manager approved the project and ask them to explain.", "practices": [], "feedback": "The point is the process. Security and internal audit were never involved, and that is what to fix."},
+        {"text": "Require security and internal audit sign-off before any agent that touches money or data goes live, and review the permissions on a schedule.", "practices": [6], "feedback": "Yes. Nobody reviewed this agent's permissions, which is the root of the gap."}
+      ],
+      "5": [
+        {"text": "Tell the insurer plainly that the agent did what it was configured to do. Say that bank detail changes now need a person's approval and a callback to a number on file.", "practices": [3], "feedback": "Yes. An honest answer plus the control that would have stopped it is the strongest one."},
+        {"text": "Say the agent acted outside its intended use and the vendor is at fault.", "practices": [], "feedback": "The vendor says it was configured to act on remittance emails, and that is true. This answer is easy to disprove."},
+        {"text": "Say nothing to the insurer until Legal finishes its review.", "practices": [], "feedback": "Legal should be involved, but delay on the insurer's notice has its own risk. Give an honest timeline with what you know."},
+        {"text": "Switch to another agent vendor and call it fixed.", "practices": [], "feedback": "A new vendor with the same permissions has the same failure."}
+      ]
+    }
+  },
+  "06-scam-call": {
+    "ask": "What do you do?",
+    "injects": {
+      "1": [
+        {"text": "Do it. The CFO asked, it is urgent, and the cutoff is in 50 minutes. Tell the assistant to update Tern and release the payment.", "practices": [], "feedback": "This is the attack. Urgent, secret and senior together is the cue to slow down, and nothing here has been checked."},
+        {"text": "Hang up, then call the CFO back on the number already in the company directory. Do not tell the assistant anything yet.", "practices": [5], "feedback": "Yes. A callback to a number already on file does not depend on whether the voice was real."},
+        {"text": "Ask the caller a question only the real CFO would know, and go ahead if they get it right.", "practices": [], "feedback": "A caller who researched can answer, and you are still trusting the channel the caller chose."},
+        {"text": "Write down the time, the number shown and what was asked, and tell your manager before you do anything else.", "practices": [7], "feedback": "Yes. Asking for money, secrecy and speed in one call is the signal to escalate, and the note helps later."}
+      ],
+      "2": [
+        {"text": "Call the bank now to ask for a recall, before the review is finished.", "practices": [0], "feedback": "Yes. Speed decides whether money comes back, so the bank is called in the first hour."},
+        {"text": "Keep the chat, the assistant's log and the vendor record history. Take away the assistant's write access, but keep read access.", "practices": [1], "feedback": "Yes. Evidence is kept before anything changes, and the log trail continues."},
+        {"text": "Ask Maya and Jun to write up what they did and send it to the CFO today.", "practices": [], "feedback": "They were targeted. Treating them as suspects makes the next person less likely to speak up."},
+        {"text": "Tell the team it was a deepfake attack so they know what to watch for.", "practices": [], "feedback": "Nobody has shown the voice was cloned. Caller ID can be faked and no one recorded the call. Say the caller imitated the CFO."}
+      ],
+      "3": [
+        {"text": "Set Tern's bank details back to the last verified record. Check every bank detail change from the last 90 days by calling each vendor at a number already on file.", "practices": [2], "feedback": "Yes. If the caller tried this once, other vendor records may have been changed."},
+        {"text": "Wait for the bank's answer before telling anyone else.", "practices": [], "feedback": "Other staff may be getting similar calls right now."},
+        {"text": "Ask Legal to get the CFO's public videos taken down.", "practices": [], "feedback": "A public recording may be a source, but removing it does not stop the next call and it uses time you need now."},
+        {"text": "Keep the carrier's call records, ask IT which other staff got calls from that number, and ask Legal who files the fraud and law enforcement reports.", "practices": [1], "feedback": "Yes. These are the pieces the bank will ask for, and they show who else is being targeted."}
+      ],
+      "4": [
+        {"text": "Tell Maya and Jun, with their managers and the People team, that they were targeted and the review is about the process. Thank the analyst for refusing.", "practices": [3], "feedback": "Yes. The review is of the process, and reporting a call that felt wrong has to feel safe."},
+        {"text": "Put Maya on leave until the investigation is done.", "practices": [], "feedback": "This treats a targeted person as a suspect. It also tells everyone not to report."},
+        {"text": "Send all staff a short plain message today: calls asking for money, secrecy and speed get a hang up and a callback, and nobody is blamed for doing it.", "practices": [8], "feedback": "Yes. Training works when it comes with a promise that nobody is blamed for hanging up."},
+        {"text": "Say nothing to staff until the bank answers, to avoid panic.", "practices": [], "feedback": "The Friday call to the procurement analyst shows the caller was working through the company. Silence leaves everyone else exposed."}
+      ],
+      "5": [
+        {"text": "Buy a voice-detection tool for the phone system and call the problem solved.", "practices": [], "feedback": "Detection is at most an extra layer. The day it misses one, nothing else stops the payment."},
+        {"text": "Require a callback by someone other than the requester, on a number already on file, entered as structured fields. Hold the first payment to new bank details.", "practices": [5, 6], "feedback": "Yes. These controls work whether the voice is real or not."},
+        {"text": "Tell the insurer you have callback controls because the policy says to call back.", "practices": [], "feedback": "On paper it did. In practice it was done when there was time, and a typed note was accepted. Answer honestly."},
+        {"text": "Make a rule that nobody acts on a call from the CFO.", "practices": [], "feedback": "The caller can use another name, and the rule leaves the check to each person's judgment. The control belongs in the process."}
+      ]
+    }
+  }
+}
