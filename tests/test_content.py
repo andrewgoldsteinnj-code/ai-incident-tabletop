@@ -12,6 +12,7 @@ REQUIRED = [
     "scenarios/03-poisoned-wiki/facilitator-guide.md",
     "scenarios/04-payment-agent/facilitator-guide.md",
     "scenarios/05-servicing-assistant/facilitator-guide.md",
+    "scenarios/06-scam-call/facilitator-guide.md",
     "runbooks/ai-agent-incident-runbook.md",
     "templates/after-action-report.md",
 ]
