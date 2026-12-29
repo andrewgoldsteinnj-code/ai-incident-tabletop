@@ -35,3 +35,6 @@
 
 ## 2026-12-29: solo tabletop demo
 - Added `demo/` (page, script, styles, generated `scenarios.js`, hand-written `options.json`), `scripts/build_demo_data.py` and `tests/test_demo.py`. Scenarios 4 and 6. Checked in headless Chromium at 390 px wide: no console errors, no outside requests, no sideways scroll. Not hosted. Scenario 6 (PR 4) is merged.
+
+## 2026-12-29: demo footer wording
+- Removed "reviewed by Andrew Goldstein" from the demo page footer until Andrew has read the demo options. The README line stays, as the repo rules and a test require it.
