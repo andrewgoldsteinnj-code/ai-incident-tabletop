@@ -23,7 +23,7 @@ Most incident response plans were written before companies gave AI agents tools 
 ## Frameworks used
 - NIST SP 800-61 Rev. 3 (incident response, organized by CSF 2.0 functions)
 - OWASP Top 10 for LLM Applications 2025 (LLM01, LLM02, LLM04, LLM06, LLM08, and LLM09 in scenario 5, which was not checked at the source)
-- MITRE ATLAS (AML.T0051.001 indirect prompt injection, AML.T0057 LLM data leakage, AML.T0070 RAG poisoning)
+- MITRE ATLAS (AML.T0051.001 indirect prompt injection, AML.T0085.002 data from AI services: conversation context and memory (replaced AML.T0057 in ATLAS release 2026.10), AML.T0070 RAG poisoning)
 
 ## Ground rules
 - The company, people and systems are fictional. No client or employer details.
@@ -38,3 +38,4 @@ Most incident response plans were written before companies gave AI agents tools 
 - Scenario 5 lists OWASP LLM09:2025 (Misinformation), which was not checked at the source. It also assumes a servicer setting and states no servicing rule; Legal has to supply those in the room.
 - Scenario 6 cites no real-world deepfake or voice-fraud case, because none was checked at its source. It does not claim the voice was cloned, and it states no bank or legal rule. It lists OWASP LLM06:2025 on the same secondary-source basis as scenario 4.
 - The solo demo covers scenarios 4 and 6 only, one choice per step. The "good" and "gap" calls are the author's judgment, and a solo run misses the group discussion that makes a tabletop work. It has not been tested on a phone screen reader or in browsers other than Chromium. It is not hosted yet.
+- ATLAS IDs were checked again on 2026-12-29 against release 2026.12: AML.T0085.002, AML.T0051.001 and AML.T0070 exist. Technique fit for each inject is the author's judgment.

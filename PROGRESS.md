@@ -38,3 +38,6 @@
 
 ## 2026-12-29: demo footer wording
 - Removed "reviewed by Andrew Goldstein" from the demo page footer until Andrew has read the demo options. The README line stays, as the repo rules and a test require it.
+
+## 2026-12-29: ATLAS ID update
+- Scenario 2 and the README cited AML.T0057, which ATLAS release 2026.10 moved to AML.T0085.002. Checked against the 2026.12 data file and changelog, and updated. Older entries above keep the old ID as history. Found by another project thread.
